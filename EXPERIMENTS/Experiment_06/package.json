@@ -1,0 +1,12 @@
+{
+  "name": "fsd-experiment-06-express-html",
+  "version": "1.0.0",
+  "description": "FSD Workshop-I practical-file implementation",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

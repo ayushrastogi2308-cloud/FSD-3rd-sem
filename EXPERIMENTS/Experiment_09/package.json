@@ -1,0 +1,13 @@
+{
+  "name": "fsd-experiment-09-student-rest-api",
+  "version": "1.0.0",
+  "description": "FSD Workshop-I practical-file implementation",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "fsd-experiment-08-mongoose-crud",
+  "version": "1.0.0",
+  "description": "FSD Workshop-I practical-file implementation",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "crud": "node crud_operations.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5"
+  }
+}
