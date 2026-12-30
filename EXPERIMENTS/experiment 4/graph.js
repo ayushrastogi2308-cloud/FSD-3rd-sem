@@ -41,62 +41,62 @@ const schema = buildSchema(`
     deleteStudent(id: ID!): Boolean!
   }
 `);
-
-// ---------------------------------------------------------------
-// 3. Resolvers: functions that actually fetch / change the data.
-//    Each name matches a field in Query or Mutation above.
-//    Arguments arrive as the first parameter (an object).
-// ---------------------------------------------------------------
-const root = {
-  // ----- Queries -----
-  hello: () => "Hello from GraphQL!",
-
-  students: () => students,
-
-  student: ({ id }) => students.find((s) => s.id === id) || null,
-
-  studentsByBranch: ({ branch }) =>
-    students.filter((s) => s.branch.toLowerCase() === branch.toLowerCase()),
-
-  // ----- Mutations -----
-  addStudent: ({ name, branch, semester, cgpa }) => {
-    const student = { id: String(nextId++), name, branch, semester, cgpa };
-    students.push(student);
-    return student;
-  },
-
-  updateStudent: ({ id, ...changes }) => {
-    const student = students.find((s) => s.id === id);
-    if (!student) return null;
-    // only overwrite the fields that were actually sent
-    Object.keys(changes).forEach((key) => {
-      if (changes[key] !== undefined) student[key] = changes[key];
-    });
-    return student;
-  },
-
-  deleteStudent: ({ id }) => {
-    const before = students.length;
-    students = students.filter((s) => s.id !== id);
-    return students.length < before;
-  },
-};
-
-// ---------------------------------------------------------------
-// 4. Express server: one single endpoint, /graphql
-// ---------------------------------------------------------------
-const app = express();
-
-app.use(
-  "/graphql",
-  graphqlHTTP({
-    schema,
-    rootValue: root,
-    graphiql: true, // browser playground for testing queries
-  })
-);
-
-const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => {
-  console.log(`GraphQL API running at http://localhost:${PORT}/graphql`);
-});
+  
+  // ---------------------------------------------------------------
+  // 3. Resolvers: functions that actually fetch / change the data.
+  //    Each name matches a field in Query or Mutation above.
+  //    Arguments arrive as the first parameter (an object).
+  // ---------------------------------------------------------------
+  const root = {
+    // ----- Queries -----
+    hello: () => "Hello from GraphQL!",
+    
+    students: () => students,
+    
+    student: ({ id }) => students.find((s) => s.id === id) || null,
+    
+    studentsByBranch: ({ branch }) =>
+      students.filter((s) => s.branch.toLowerCase() === branch.toLowerCase()),
+    
+    // ----- Mutations -----
+    addStudent: ({ name, branch, semester, cgpa }) => {
+      const student = { id: String(nextId++), name, branch, semester, cgpa };
+      students.push(student);
+      return student;
+    },
+    
+    updateStudent: ({ id, ...changes }) => {
+      const student = students.find((s) => s.id === id);
+      if (!student) return null;
+      // only overwrite the fields that were actually sent
+      Object.keys(changes).forEach((key) => {
+        if (changes[key] !== undefined) student[key] = changes[key];
+      });
+      return student;
+    },
+    
+    deleteStudent: ({ id }) => {
+      const before = students.length;
+      students = students.filter((s) => s.id !== id);
+      return students.length < before;
+    },
+  };
+  
+  // ---------------------------------------------------------------
+  // 4. Express server: one single endpoint, /graphql
+  // ---------------------------------------------------------------
+  const app = express();
+  
+  app.use(
+    "/graphql",
+    graphqlHTTP({
+      schema,
+      rootValue: root,
+      graphiql: true, // browser playground for testing queries
+    })
+  );
+  
+  const PORT = process.env.PORT || 4000;
+  app.listen(PORT, () => {
+    console.log(`GraphQL API running at http://localhost:${PORT}/graphql`);
+  });
